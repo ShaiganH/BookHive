@@ -1,0 +1,58 @@
+GET http://localhost:5160/api/member HTTP/1.1
+
+####
+
+DELETE http://localhost:5160/api/member/5 HTTP/1.1
+####
+POST http://localhost:5160/api/member HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "haider ",
+    "email": "johndoe2@gmail.com",
+    "membershipDate": "2024-06-01"
+}
+
+
+####
+POST http://localhost:5160/api/book HTTP/1.1
+Content-Type: application/json
+
+{
+  "title": "The Witcher: The Last Wish",
+  "author": "Andrzej Sapkowski",
+  "isbn": "9780132350884",
+  "publishedDate": "2008-08-01"
+}
+
+
+####
+GET http://localhost:5160/api/book HTTP/1.1
+
+
+
+####
+DELETE http://localhost:5160/api/book/8 HTTP/1.1
+
+####
+POST http://localhost:5160/api/loan HTTP/1.1
+Content-Type: application/json
+
+{
+  "bookId": 12,
+  "memberId": 6,
+  "dueDate": "2026-03-10"
+}
+
+####
+GET http://localhost:5160/api/loan
+
+
+####
+PATCH http://localhost:5160/api/loan/return
+Content-Type: application/json
+
+{
+  "bookId": 13,
+  "memberId": 6
+}
